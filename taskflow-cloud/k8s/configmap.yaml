@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: taskflow-config
+  namespace: taskflow
+data:
+  SPRING_PROFILES_ACTIVE: "k8s"
+  SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/taskflow"
+  SPRING_KAFKA_BOOTSTRAP_SERVERS: "kafka:9092"
+  JWT_SECRET: "my-super-secure-32-char-secret-key-for-dev-only-12345!"

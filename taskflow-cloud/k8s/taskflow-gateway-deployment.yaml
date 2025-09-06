@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taskflow-gateway
+  namespace: taskflow
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: taskflow-gateway
+  template:
+    metadata:
+      labels:
+        app: taskflow-gateway
+    spec:
+      containers:
+        - name: taskflow-gateway
+          image: taskflow-gateway:1.0.0
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
+              value: kafka:9092

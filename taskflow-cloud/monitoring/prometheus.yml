@@ -1,0 +1,24 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'spring-boot-apps'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['host.docker.internal:8080']  # Update with service URLs
+  
+  - job_name: 'taskflow-auth'
+    static_configs:
+      - targets: ['host.docker.internal:8081']
+
+  - job_name: 'taskflow-task-service'
+    static_configs:
+      - targets: ['host.docker.internal:8082']
+
+  - job_name: 'taskflow-gateway'
+    static_configs:
+      - targets: ['host.docker.internal:8080']
+
+  - job_name: 'taskflow-notification'
+    static_configs:
+      - targets: ['host.docker.internal:8083']

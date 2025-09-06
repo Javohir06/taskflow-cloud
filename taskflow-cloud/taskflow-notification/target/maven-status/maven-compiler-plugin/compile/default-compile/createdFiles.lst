@@ -1,0 +1,5 @@
+com\taskflow\notification\config\KafkaConfig.class
+com\taskflow\notification\event\TaskCreatedEvent$TaskCreatedEventBuilder.class
+com\taskflow\notification\NotificationApplication.class
+com\taskflow\notification\event\TaskCreatedEvent.class
+com\taskflow\notification\consumer\TaskEventConsumer.class

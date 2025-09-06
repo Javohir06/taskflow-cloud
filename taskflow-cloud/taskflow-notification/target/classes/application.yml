@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: taskflow-notification
+  kafka:
+    consumer:
+      bootstrap-servers: localhost:9092
+      group-id: notification-group
+      auto-offset-reset: earliest
+
+      # Use ErrorHandlingDeserializer to catch serialization issues
+      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+
+      properties:
+        # Tell ErrorHandlingDeserializer what the real deserializer is
+        spring.json.key.deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        spring.json.value.deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+
+        # Tell JsonDeserializer what class to deserialize into
+        spring.json.value.default.type: com.taskflow.events.TaskCreatedEvent
+
+        # Trust the shared events package
+        spring.json.trusted.packages: com.taskflow.events
+
+server:
+  port: 8083
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}

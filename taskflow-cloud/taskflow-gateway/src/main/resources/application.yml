@@ -1,0 +1,48 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: taskflow-gateway
+  thymeleaf:
+    cache: false
+    enabled: true
+    prefix: classpath:/templates/
+    suffix: .html
+  web:
+    resources:
+      static-locations: classpath:/static/
+
+  cloud:
+    gateway:
+      routes:
+        - id: auth-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - StripPrefix=1
+
+        - id: task-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/tasks/**
+          filters:
+            - StripPrefix=1
+
+  # Disable WebFlux auto-configuration conflict
+  main:
+    allow-bean-definition-overriding: true
+
+# Actuator (optional)
+management:
+  endpoint:
+    gateway:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: gateway,health,info,prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}

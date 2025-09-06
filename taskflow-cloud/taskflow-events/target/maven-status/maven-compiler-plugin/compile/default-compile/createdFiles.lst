@@ -1,0 +1,2 @@
+com\taskflow\events\TaskCreatedEvent$TaskCreatedEventBuilder.class
+com\taskflow\events\TaskCreatedEvent.class

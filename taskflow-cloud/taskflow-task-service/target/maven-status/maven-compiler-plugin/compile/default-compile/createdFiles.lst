@@ -1,0 +1,12 @@
+com\taskflow\tasks\dto\TaskRequest.class
+com\taskflow\tasks\dto\TaskResponse.class
+com\taskflow\tasks\model\Task.class
+com\taskflow\tasks\model\Task$TaskBuilder.class
+com\taskflow\tasks\config\SecurityConfig.class
+com\taskflow\tasks\config\KafkaConfig.class
+com\taskflow\tasks\repository\TaskRepository.class
+com\taskflow\tasks\service\TaskService.class
+com\taskflow\tasks\dto\TaskResponse$TaskResponseBuilder.class
+com\taskflow\tasks\config\OidcUserAuthorityExtractor.class
+com\taskflow\tasks\TaskServiceApplication.class
+com\taskflow\tasks\controller\TaskController.class

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TaskFlow — Tasks</title>
+    <link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <script src="/webjars/htmx/htmx.min.js"></script>
+</head>
+<body class="bg-light">
+<div class="container mt-4" style="max-width: 800px">
+    <h1 class="mb-4">Your Tasks</h1>
+
+    <!-- Create Task Form (HTMX) -->
+    <form hx-post="/api/tasks" hx-target="#tasks" hx-swap="beforeend" class="mb-4">
+        <input type="hidden" name="token" th:value="${token}">
+        <div class="input-group">
+            <input type="text" name="title" class="form-control" placeholder="New task title" required>
+            <input type="text" name="description" class="form-control" placeholder="Description (optional)">
+            <button type="submit" class="btn btn-success">Add</button>
+        </div>
+    </form>
+
+    <!-- Task List -->
+    <div id="tasks">
+        <div th:each="task : ${tasks}" th:replace="this :: task-row"></div>
+    </div>
+</div>
+
+<!-- Task Row Template -->
+<div th:fragment="task-row">
+    <div class="card mb-2">
+        <div class="card-body">
+            <h5 th:text="${task.title}">Task Title</h5>
+            <p th:if="${task.description}" th:text="${task.description}" class="text-muted"></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: taskflow-ingress
+  namespace: taskflow
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+          - path: /api/auth(/|$)(.*)
+            pathType: Prefix
+            backend:
+              service:
+                name: taskflow-auth
+                port:
+                  number: 8081
+          - path: /api/tasks(/|$)(.*)
+            pathType: Prefix
+            backend:
+              service:
+                name: taskflow-task-service
+                port:
+                  number: 8082
